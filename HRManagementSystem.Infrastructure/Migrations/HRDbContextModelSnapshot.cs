@@ -114,28 +114,28 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 12, 7, 14, 25, 26, 837, DateTimeKind.Utc).AddTicks(7410),
+                            CreatedAt = new DateTime(2025, 12, 16, 17, 18, 39, 818, DateTimeKind.Utc).AddTicks(2030),
                             Description = "Information Technology",
                             Name = "IT"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 12, 7, 14, 25, 26, 837, DateTimeKind.Utc).AddTicks(7410),
+                            CreatedAt = new DateTime(2025, 12, 16, 17, 18, 39, 818, DateTimeKind.Utc).AddTicks(2030),
                             Description = "Human Resources",
                             Name = "HR"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 12, 7, 14, 25, 26, 837, DateTimeKind.Utc).AddTicks(7410),
+                            CreatedAt = new DateTime(2025, 12, 16, 17, 18, 39, 818, DateTimeKind.Utc).AddTicks(2030),
                             Description = "Finance Department",
                             Name = "Finance"
                         },
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2025, 12, 7, 14, 25, 26, 837, DateTimeKind.Utc).AddTicks(7410),
+                            CreatedAt = new DateTime(2025, 12, 16, 17, 18, 39, 818, DateTimeKind.Utc).AddTicks(2030),
                             Description = "Sales Department",
                             Name = "Sales"
                         });
@@ -310,6 +310,66 @@ namespace HRManagementSystem.Infrastructure.Migrations
                     b.HasIndex("EmployeeId");
 
                     b.ToTable("Salaries");
+                });
+
+            modelBuilder.Entity("HRManagementSystem.Domain.Entities.User", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("LastLoginAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Role")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("Username")
+                        .IsUnique();
+
+                    b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2025, 12, 16, 17, 18, 39, 923, DateTimeKind.Utc).AddTicks(5350),
+                            Email = "admin@hrms.com",
+                            PasswordHash = "$2a$11$h4ANhGa53Al6kVYhOUY0KeA5iOzZ8szSvf2fQxqr9zI.TuHdWi0Q6",
+                            Role = 1,
+                            Username = "admin"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2025, 12, 16, 17, 18, 40, 34, DateTimeKind.Utc).AddTicks(440),
+                            Email = "user@hrms.com",
+                            PasswordHash = "$2a$11$Gcz5SObcW63DZWepb4Sb6O2J5NTC7AG9Ny7wZKa7IWurKueo/IwO.",
+                            Role = 0,
+                            Username = "user"
+                        });
                 });
 
             modelBuilder.Entity("HRManagementSystem.Domain.Entities.Department", b =>

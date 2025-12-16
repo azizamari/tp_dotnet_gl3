@@ -14,6 +14,7 @@ public class HRDbContext : DbContext
     public DbSet<Candidate> Candidates { get; set; }
     public DbSet<Salary> Salaries { get; set; }
     public DbSet<Equipment> Equipments { get; set; }
+    public DbSet<User> Users { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -89,12 +90,45 @@ public class HRDbContext : DbContext
                 .OnDelete(DeleteBehavior.SetNull);
         });
 
+        // User configuration
+        modelBuilder.Entity<User>(entity =>
+        {
+            entity.HasKey(u => u.Id);
+            entity.Property(u => u.Username).IsRequired().HasMaxLength(50);
+            entity.HasIndex(u => u.Username).IsUnique();
+            entity.Property(u => u.Email).IsRequired().HasMaxLength(200);
+            entity.HasIndex(u => u.Email).IsUnique();
+            entity.Property(u => u.PasswordHash).IsRequired();
+        });
+
         // Seed data
         modelBuilder.Entity<Department>().HasData(
             new Department { Id = 1, Name = "IT", Description = "Information Technology", CreatedAt = DateTime.UtcNow },
             new Department { Id = 2, Name = "HR", Description = "Human Resources", CreatedAt = DateTime.UtcNow },
             new Department { Id = 3, Name = "Finance", Description = "Finance Department", CreatedAt = DateTime.UtcNow },
             new Department { Id = 4, Name = "Sales", Description = "Sales Department", CreatedAt = DateTime.UtcNow }
+        );
+
+        // Seed users (password for both: "password123")
+        modelBuilder.Entity<User>().HasData(
+            new User 
+            { 
+                Id = 1, 
+                Username = "admin", 
+                Email = "admin@hrms.com",
+                PasswordHash = BCrypt.Net.BCrypt.HashPassword("password123"),
+                Role = UserRole.Admin,
+                CreatedAt = DateTime.UtcNow
+            },
+            new User 
+            { 
+                Id = 2, 
+                Username = "user", 
+                Email = "user@hrms.com",
+                PasswordHash = BCrypt.Net.BCrypt.HashPassword("password123"),
+                Role = UserRole.User,
+                CreatedAt = DateTime.UtcNow
+            }
         );
     }
 }

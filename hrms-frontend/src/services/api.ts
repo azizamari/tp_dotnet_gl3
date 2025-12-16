@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { Employee, Department, Candidate, Salary, Equipment } from '../types';
+import { Employee, Department, Candidate, Salary, Equipment, LoginRequest, RegisterRequest, AuthResponse } from '../types';
 
 const API_BASE_URL = 'http://localhost:5091/api';
 
@@ -8,6 +8,15 @@ const api = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+});
+
+// Add token to requests if available
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
 });
 
 // Employees
@@ -57,6 +66,12 @@ export const equipmentService = {
   return: (id: number) => api.post(`/equipments/${id}/return`),
   delete: (id: number) => api.delete(`/equipments/${id}`),
   getStats: () => api.get('/equipments/stats'),
+};
+
+// Authentication
+export const authService = {
+  login: (data: LoginRequest) => api.post<AuthResponse>('/auth/login', data),
+  register: (data: RegisterRequest) => api.post<AuthResponse>('/auth/register', data),
 };
 
 export default api;
