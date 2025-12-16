@@ -1,0 +1,28 @@
+# .NET
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+*.user
+*.suo
+
+# Node
+**/node_modules/
+**/dist/
+**/.npm/
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+README.md
+*.md
+
+# Logs
+*.log

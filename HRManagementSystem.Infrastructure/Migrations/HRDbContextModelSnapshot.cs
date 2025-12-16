@@ -75,6 +75,79 @@ namespace HRManagementSystem.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Candidates");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ApplicationDate = new DateTime(2025, 12, 1, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9670),
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9680),
+                            Email = "alex.thompson@email.com",
+                            FirstName = "Alex",
+                            InterviewDate = new DateTime(2025, 12, 11, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9680),
+                            InterviewScore = 85,
+                            LastName = "Thompson",
+                            Notes = "Strong technical background",
+                            Phone = "555-1001",
+                            Position = "Software Engineer",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ApplicationDate = new DateTime(2025, 12, 9, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9680),
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9680),
+                            Email = "maria.garcia@email.com",
+                            FirstName = "Maria",
+                            LastName = "Garcia",
+                            Notes = "Excellent communication skills",
+                            Phone = "555-1002",
+                            Position = "Marketing Specialist",
+                            Status = 0
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ApplicationDate = new DateTime(2025, 11, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9680),
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9680),
+                            Email = "james.lee@email.com",
+                            FirstName = "James",
+                            InterviewDate = new DateTime(2025, 12, 6, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9680),
+                            InterviewScore = 92,
+                            LastName = "Lee",
+                            Notes = "PhD in Statistics",
+                            Phone = "555-1003",
+                            Position = "Data Analyst",
+                            Status = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ApplicationDate = new DateTime(2025, 12, 13, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9680),
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9690),
+                            Email = "lisa.white@email.com",
+                            FirstName = "Lisa",
+                            LastName = "White",
+                            Notes = "Portfolio looks promising",
+                            Phone = "555-1004",
+                            Position = "UX Designer",
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ApplicationDate = new DateTime(2025, 11, 1, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9690),
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9690),
+                            Email = "kevin.harris@email.com",
+                            FirstName = "Kevin",
+                            InterviewDate = new DateTime(2025, 11, 26, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9690),
+                            InterviewScore = 88,
+                            LastName = "Harris",
+                            Notes = "10 years experience",
+                            Phone = "555-1005",
+                            Position = "Project Manager",
+                            Status = 4
+                        });
                 });
 
             modelBuilder.Entity("HRManagementSystem.Domain.Entities.Department", b =>
@@ -114,28 +187,28 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 12, 16, 17, 18, 39, 818, DateTimeKind.Utc).AddTicks(2030),
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 200, DateTimeKind.Utc).AddTicks(1980),
                             Description = "Information Technology",
                             Name = "IT"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 12, 16, 17, 18, 39, 818, DateTimeKind.Utc).AddTicks(2030),
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 200, DateTimeKind.Utc).AddTicks(1980),
                             Description = "Human Resources",
                             Name = "HR"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 12, 16, 17, 18, 39, 818, DateTimeKind.Utc).AddTicks(2030),
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 200, DateTimeKind.Utc).AddTicks(1980),
                             Description = "Finance Department",
                             Name = "Finance"
                         },
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2025, 12, 16, 17, 18, 39, 818, DateTimeKind.Utc).AddTicks(2030),
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 200, DateTimeKind.Utc).AddTicks(1980),
                             Description = "Sales Department",
                             Name = "Sales"
                         });
@@ -211,6 +284,144 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Employees");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Address = "123 Main St",
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9570),
+                            DateOfBirth = new DateTime(1985, 3, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DepartmentId = 1,
+                            Email = "john.smith@company.com",
+                            EmergencyContact = "Jane Smith",
+                            EmergencyPhone = "555-0102",
+                            FirstName = "John",
+                            HireDate = new DateTime(2020, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastName = "Smith",
+                            Phone = "555-0101",
+                            Position = "Senior Developer",
+                            Status = 0
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Address = "456 Oak Ave",
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9570),
+                            DateOfBirth = new DateTime(1990, 7, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DepartmentId = 2,
+                            Email = "sarah.johnson@company.com",
+                            EmergencyContact = "Mike Johnson",
+                            EmergencyPhone = "555-0202",
+                            FirstName = "Sarah",
+                            HireDate = new DateTime(2019, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastName = "Johnson",
+                            Phone = "555-0201",
+                            Position = "HR Manager",
+                            Status = 0
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Address = "789 Pine Rd",
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9580),
+                            DateOfBirth = new DateTime(1988, 11, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DepartmentId = 3,
+                            Email = "michael.brown@company.com",
+                            EmergencyContact = "Lisa Brown",
+                            EmergencyPhone = "555-0302",
+                            FirstName = "Michael",
+                            HireDate = new DateTime(2021, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastName = "Brown",
+                            Phone = "555-0301",
+                            Position = "Financial Analyst",
+                            Status = 0
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Address = "321 Elm St",
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9580),
+                            DateOfBirth = new DateTime(1992, 5, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DepartmentId = 4,
+                            Email = "emily.davis@company.com",
+                            EmergencyContact = "Tom Davis",
+                            EmergencyPhone = "555-0402",
+                            FirstName = "Emily",
+                            HireDate = new DateTime(2022, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastName = "Davis",
+                            Phone = "555-0401",
+                            Position = "Sales Representative",
+                            Status = 0
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Address = "654 Maple Dr",
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9580),
+                            DateOfBirth = new DateTime(1987, 9, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DepartmentId = 1,
+                            Email = "david.wilson@company.com",
+                            EmergencyContact = "Anna Wilson",
+                            EmergencyPhone = "555-0502",
+                            FirstName = "David",
+                            HireDate = new DateTime(2020, 8, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastName = "Wilson",
+                            Phone = "555-0501",
+                            Position = "DevOps Engineer",
+                            Status = 0
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Address = "987 Cedar Ln",
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9580),
+                            DateOfBirth = new DateTime(1991, 4, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DepartmentId = 3,
+                            Email = "jessica.martinez@company.com",
+                            EmergencyContact = "Carlos Martinez",
+                            EmergencyPhone = "555-0602",
+                            FirstName = "Jessica",
+                            HireDate = new DateTime(2021, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastName = "Martinez",
+                            Phone = "555-0601",
+                            Position = "Accountant",
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Address = "147 Birch St",
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9590),
+                            DateOfBirth = new DateTime(1989, 12, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DepartmentId = 4,
+                            Email = "robert.taylor@company.com",
+                            EmergencyContact = "Mary Taylor",
+                            EmergencyPhone = "555-0702",
+                            FirstName = "Robert",
+                            HireDate = new DateTime(2018, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastName = "Taylor",
+                            Phone = "555-0701",
+                            Position = "Sales Manager",
+                            Status = 0
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Address = "258 Spruce Ave",
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9620),
+                            DateOfBirth = new DateTime(1993, 8, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DepartmentId = 1,
+                            Email = "amanda.anderson@company.com",
+                            EmergencyContact = "James Anderson",
+                            EmergencyPhone = "555-0802",
+                            FirstName = "Amanda",
+                            HireDate = new DateTime(2023, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastName = "Anderson",
+                            Phone = "555-0801",
+                            Position = "Junior Developer",
+                            Status = 0
+                        });
                 });
 
             modelBuilder.Entity("HRManagementSystem.Domain.Entities.Equipment", b =>
@@ -266,6 +477,110 @@ namespace HRManagementSystem.Infrastructure.Migrations
                     b.HasIndex("EmployeeId");
 
                     b.ToTable("Equipments");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AssignedDate = new DateTime(2024, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9760),
+                            EmployeeId = 1,
+                            Name = "MacBook Pro 16\"",
+                            Notes = "M3 Max, 32GB RAM",
+                            PurchaseDate = new DateTime(2024, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 2499m,
+                            SerialNumber = "MBP2024001",
+                            Status = 1,
+                            Type = "Laptop"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AssignedDate = new DateTime(2024, 1, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9760),
+                            EmployeeId = 3,
+                            Name = "Dell XPS 15",
+                            Notes = "i7, 16GB RAM",
+                            PurchaseDate = new DateTime(2024, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 1899m,
+                            SerialNumber = "DXPS2024001",
+                            Status = 1,
+                            Type = "Laptop"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AssignedDate = new DateTime(2024, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9770),
+                            EmployeeId = 2,
+                            Name = "iPhone 15 Pro",
+                            PurchaseDate = new DateTime(2024, 1, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 999m,
+                            SerialNumber = "IP152024001",
+                            Status = 1,
+                            Type = "Mobile"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9770),
+                            Name = "LG UltraWide Monitor",
+                            Notes = "34 inch, 5K resolution",
+                            PurchaseDate = new DateTime(2024, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 599m,
+                            SerialNumber = "LGM2024001",
+                            Status = 0,
+                            Type = "Monitor"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            AssignedDate = new DateTime(2024, 1, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9770),
+                            EmployeeId = 5,
+                            Name = "Lenovo ThinkPad",
+                            PurchaseDate = new DateTime(2024, 1, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 1599m,
+                            SerialNumber = "LTP2024001",
+                            Status = 1,
+                            Type = "Laptop"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9770),
+                            Name = "iPad Air",
+                            PurchaseDate = new DateTime(2024, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 599m,
+                            SerialNumber = "IPA2024001",
+                            Status = 0,
+                            Type = "Tablet"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            AssignedDate = new DateTime(2024, 1, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9770),
+                            EmployeeId = 8,
+                            Name = "Dell Monitor 27\"",
+                            PurchaseDate = new DateTime(2024, 1, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 349m,
+                            SerialNumber = "DM272024001",
+                            Status = 1,
+                            Type = "Monitor"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9780),
+                            Name = "HP Printer",
+                            Notes = "Color LaserJet",
+                            PurchaseDate = new DateTime(2024, 2, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 299m,
+                            SerialNumber = "HPP2024001",
+                            Status = 0,
+                            Type = "Printer"
+                        });
                 });
 
             modelBuilder.Entity("HRManagementSystem.Domain.Entities.Salary", b =>
@@ -310,6 +625,104 @@ namespace HRManagementSystem.Infrastructure.Migrations
                     b.HasIndex("EmployeeId");
 
                     b.ToTable("Salaries");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Amount = 95000m,
+                            Benefits = "Health, Dental, 401k",
+                            Bonus = 5000m,
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9720),
+                            Currency = "USD",
+                            EffectiveDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EmployeeId = 1,
+                            Reason = "Annual raise"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Amount = 75000m,
+                            Benefits = "Health, Dental, Vision",
+                            Bonus = 3000m,
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9720),
+                            Currency = "USD",
+                            EffectiveDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EmployeeId = 2,
+                            Reason = "Annual raise"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Amount = 82000m,
+                            Benefits = "Health, 401k",
+                            Bonus = 4000m,
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9730),
+                            Currency = "USD",
+                            EffectiveDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EmployeeId = 3,
+                            Reason = "Performance bonus"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Amount = 65000m,
+                            Benefits = "Health, Dental",
+                            Bonus = 2000m,
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9730),
+                            Currency = "USD",
+                            EffectiveDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EmployeeId = 4,
+                            Reason = "Starting salary"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Amount = 98000m,
+                            Benefits = "Health, Dental, Vision, 401k",
+                            Bonus = 6000m,
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9730),
+                            Currency = "USD",
+                            EffectiveDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EmployeeId = 5,
+                            Reason = "Promotion"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Amount = 70000m,
+                            Benefits = "Health, Dental",
+                            Bonus = 3500m,
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9730),
+                            Currency = "USD",
+                            EffectiveDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EmployeeId = 6,
+                            Reason = "Annual raise"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Amount = 88000m,
+                            Benefits = "Health, Dental, Vision, 401k",
+                            Bonus = 5500m,
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9730),
+                            Currency = "USD",
+                            EffectiveDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EmployeeId = 7,
+                            Reason = "Annual raise"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Amount = 62000m,
+                            Benefits = "Health",
+                            Bonus = 1500m,
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9730),
+                            Currency = "USD",
+                            EffectiveDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EmployeeId = 8,
+                            Reason = "Starting salary"
+                        });
                 });
 
             modelBuilder.Entity("HRManagementSystem.Domain.Entities.User", b =>
@@ -355,18 +768,18 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 12, 16, 17, 18, 39, 923, DateTimeKind.Utc).AddTicks(5350),
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 309, DateTimeKind.Utc).AddTicks(2750),
                             Email = "admin@hrms.com",
-                            PasswordHash = "$2a$11$h4ANhGa53Al6kVYhOUY0KeA5iOzZ8szSvf2fQxqr9zI.TuHdWi0Q6",
+                            PasswordHash = "$2a$11$9MY3lLRkweNhoQISex6oVuemOSXbOM.nBtA6C0ks/oZ/8J8Io0G7e",
                             Role = 1,
                             Username = "admin"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 12, 16, 17, 18, 40, 34, DateTimeKind.Utc).AddTicks(440),
+                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9270),
                             Email = "user@hrms.com",
-                            PasswordHash = "$2a$11$Gcz5SObcW63DZWepb4Sb6O2J5NTC7AG9Ny7wZKa7IWurKueo/IwO.",
+                            PasswordHash = "$2a$11$rZqvOH5Y/utvS2YTRDgmGOB1yVZ2viaLXRlCVVBX0Fnr4MjHxVdRi",
                             Role = 0,
                             Username = "user"
                         });

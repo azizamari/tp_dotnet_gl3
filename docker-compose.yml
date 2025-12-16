@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: hrms-api
+    ports:
+      - "5091:5091"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:5091
+      - ConnectionStrings__DefaultConnection=Data Source=/app/data/hrmanagement.db
+      - Jwt__Key=YourSuperSecretKeyThatIsAtLeast32CharactersLongForHS256Algorithm
+      - Jwt__Issuer=HRManagementSystem
+      - Jwt__Audience=HRManagementSystemUsers
+    volumes:
+      - ./data:/app/data
+    networks:
+      - hrms-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: hrms-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+    networks:
+      - hrms-network
+    restart: unless-stopped
+
+networks:
+  hrms-network:
+    driver: bridge
+
+volumes:
+  data:
