@@ -5,6 +5,7 @@ using Microsoft.IdentityModel.Tokens;
 using HRManagementSystem.Application.Interfaces;
 using HRManagementSystem.Infrastructure.Data;
 using HRManagementSystem.Infrastructure.Services;
+using HRManagementSystem.API.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -37,14 +38,18 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 // Add services
 builder.Services.AddScoped<ITokenService, TokenService>();
 
+// Add SignalR
+builder.Services.AddSignalR();
+
 // Add CORS
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAll", policy =>
+    options.AddPolicy("AllowFrontend", policy =>
     {
-        policy.AllowAnyOrigin()
+        policy.WithOrigins("http://localhost:3000", "http://localhost:5173") // Allow both frontend ports
+              .AllowAnyHeader()
               .AllowAnyMethod()
-              .AllowAnyHeader();
+              .AllowCredentials(); // Enable credentials
     });
 });
 
@@ -67,7 +72,7 @@ using (var scope = app.Services.CreateScope())
 }
 
 // Configure the HTTP request pipeline
-app.UseCors("AllowAll");
+app.UseCors("AllowFrontend"); // Apply the CORS policy
 
 if (app.Environment.IsDevelopment())
 {
@@ -79,5 +84,6 @@ app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapHub<NotificationHub>("/hubs/notifications"); // Ensure SignalR hub is mapped
 
 app.Run();

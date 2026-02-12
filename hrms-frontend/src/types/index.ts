@@ -21,6 +21,11 @@ export enum EquipmentStatus {
   Retired = 3
 }
 
+export enum UserRole {
+  User = 'User',
+  Admin = 'Admin'
+}
+
 export interface Employee {
   id: number;
   firstName: string;
@@ -91,6 +96,46 @@ export interface Equipment {
   purchaseDate?: string;
 }
 
+export interface AuditLog {
+  id: number;
+  entityType: string;
+  entityId: number;
+  action: string;
+  changes?: string;
+  performedBy?: string;
+  timestamp: string;
+  description?: string;
+}
+
+export interface UserInfo {
+  id: number;
+  username: string;
+  email: string;
+  role: UserRole;
+  createdAt: string;
+  lastLoginAt?: string;
+}
+
+export interface OrgChartNode {
+  id: number;
+  name: string;
+  position: string;
+  department?: string;
+  profilePicture?: string;
+  type: 'department' | 'manager' | 'employee';
+  children: OrgChartNode[];
+}
+
+export interface PaginatedResponse<T> {
+  items: T[];
+  totalCount: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+  hasNext: boolean;
+  hasPrevious: boolean;
+}
+
 export interface LoginRequest {
   username: string;
   password: string;
@@ -114,3 +159,12 @@ export interface User {
   email: string;
   role: string;
 }
+
+export interface Notification {
+  id: string;
+  type: 'success' | 'info' | 'warning' | 'error';
+  title: string;
+  message: string;
+  timestamp: Date;
+}
+

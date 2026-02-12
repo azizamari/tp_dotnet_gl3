@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Plus, Edit, Trash2, X } from 'lucide-react';
+import { Plus, Edit, Trash2, X, Search } from 'lucide-react';
 import { Employee, EmploymentStatus } from '../types';
 import { employeeService, departmentService } from '../services/api';
+import Pagination from '../components/Pagination';
 
 function Employees() {
   const [employees, setEmployees] = useState<Employee[]>([]);
@@ -9,6 +10,13 @@ function Employees() {
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [editingEmployee, setEditingEmployee] = useState<Employee | null>(null);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+  const [totalCount, setTotalCount] = useState(0);
+  const [totalPages, setTotalPages] = useState(0);
+  const [search, setSearch] = useState('');
+  const [filterDept, setFilterDept] = useState<number | undefined>();
+  const [filterStatus, setFilterStatus] = useState<number | undefined>();
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -25,17 +33,20 @@ function Employees() {
   });
 
   useEffect(() => {
-    loadData();
+    departmentService.getAll().then(res => setDepartments(res.data));
   }, []);
 
-  const loadData = async () => {
+  useEffect(() => {
+    loadEmployees();
+  }, [page, pageSize, filterDept, filterStatus]);
+
+  const loadEmployees = async () => {
     try {
-      const [empRes, deptRes] = await Promise.all([
-        employeeService.getAll(),
-        departmentService.getAll(),
-      ]);
-      setEmployees(empRes.data);
-      setDepartments(deptRes.data);
+      setLoading(true);
+      const res = await employeeService.getAll({ page, pageSize, search: search || undefined, departmentId: filterDept, status: filterStatus });
+      setEmployees(res.data.items);
+      setTotalCount(res.data.totalCount);
+      setTotalPages(res.data.totalPages);
     } catch (error) {
       console.error('Error loading data:', error);
     } finally {
@@ -43,11 +54,17 @@ function Employees() {
     }
   };
 
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    setPage(1);
+    loadEmployees();
+  };
+
   const handleDelete = async (id: number) => {
     if (window.confirm('Are you sure you want to delete this employee?')) {
       try {
         await employeeService.delete(id);
-        loadData();
+        loadEmployees();
       } catch (error) {
         console.error('Error deleting employee:', error);
       }
@@ -105,7 +122,7 @@ function Employees() {
         await employeeService.create(formData);
       }
       closeModal();
-      loadData();
+      loadEmployees();
     } catch (error: any) {
       console.error('Error saving employee:', error);
       const errorMessage = error.response?.data?.title || error.response?.data?.message || error.message || 'Unknown error';
@@ -147,6 +164,30 @@ function Employees() {
           <Plus className="w-4 h-4" />
           Add Employee
         </button>
+      </div>
+
+      {/* Search & Filters */}
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 mb-4">
+        <div className="flex flex-wrap gap-3 items-end">
+          <form onSubmit={handleSearch} className="flex-1 min-w-[200px]">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by name, email, position..." className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+            </div>
+          </form>
+          <select value={filterDept ?? ''} onChange={(e) => { setFilterDept(e.target.value ? parseInt(e.target.value) : undefined); setPage(1); }} className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+            <option value="">All Departments</option>
+            {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
+          </select>
+          <select value={filterStatus ?? ''} onChange={(e) => { setFilterStatus(e.target.value !== '' ? parseInt(e.target.value) : undefined); setPage(1); }} className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+            <option value="">All Statuses</option>
+            <option value={EmploymentStatus.Active}>Active</option>
+            <option value={EmploymentStatus.OnLeave}>On Leave</option>
+            <option value={EmploymentStatus.Terminated}>Terminated</option>
+            <option value={EmploymentStatus.Retired}>Retired</option>
+          </select>
+          <button onClick={handleSearch} className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Search</button>
+        </div>
       </div>
 
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
@@ -191,6 +232,9 @@ function Employees() {
             ))}
           </tbody>
         </table>
+        {totalPages > 1 && (
+          <Pagination page={page} totalPages={totalPages} totalCount={totalCount} pageSize={pageSize} onPageChange={setPage} onPageSizeChange={(s) => { setPageSize(s); setPage(1); }} />
+        )}
       </div>
 
       {/* Modal */}

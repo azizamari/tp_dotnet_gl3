@@ -28,6 +28,17 @@ public class CreateEquipmentDto
     public DateTime? PurchaseDate { get; set; }
 }
 
+public class UpdateEquipmentDto
+{
+    public string Name { get; set; } = string.Empty;
+    public string Type { get; set; } = string.Empty;
+    public string? SerialNumber { get; set; }
+    public EquipmentStatus Status { get; set; }
+    public string? Notes { get; set; }
+    public decimal? PurchasePrice { get; set; }
+    public DateTime? PurchaseDate { get; set; }
+}
+
 public class AssignEquipmentDto
 {
     public int EmployeeId { get; set; }

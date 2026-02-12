@@ -17,6 +17,47 @@ namespace HRManagementSystem.Infrastructure.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "8.0.11");
 
+            modelBuilder.Entity("HRManagementSystem.Domain.Entities.AuditLog", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Changes")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("EntityId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("EntityType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PerformedBy")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Timestamp");
+
+                    b.HasIndex("EntityType", "EntityId");
+
+                    b.ToTable("AuditLogs");
+                });
+
             modelBuilder.Entity("HRManagementSystem.Domain.Entities.Candidate", b =>
                 {
                     b.Property<int>("Id")
@@ -80,11 +121,11 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            ApplicationDate = new DateTime(2025, 12, 1, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9670),
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9680),
+                            ApplicationDate = new DateTime(2026, 1, 28, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8399),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8417),
                             Email = "alex.thompson@email.com",
                             FirstName = "Alex",
-                            InterviewDate = new DateTime(2025, 12, 11, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9680),
+                            InterviewDate = new DateTime(2026, 2, 7, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8409),
                             InterviewScore = 85,
                             LastName = "Thompson",
                             Notes = "Strong technical background",
@@ -95,8 +136,8 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         new
                         {
                             Id = 2,
-                            ApplicationDate = new DateTime(2025, 12, 9, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9680),
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9680),
+                            ApplicationDate = new DateTime(2026, 2, 5, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8420),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8420),
                             Email = "maria.garcia@email.com",
                             FirstName = "Maria",
                             LastName = "Garcia",
@@ -108,11 +149,11 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         new
                         {
                             Id = 3,
-                            ApplicationDate = new DateTime(2025, 11, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9680),
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9680),
+                            ApplicationDate = new DateTime(2026, 1, 13, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8439),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8442),
                             Email = "james.lee@email.com",
                             FirstName = "James",
-                            InterviewDate = new DateTime(2025, 12, 6, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9680),
+                            InterviewDate = new DateTime(2026, 2, 2, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8440),
                             InterviewScore = 92,
                             LastName = "Lee",
                             Notes = "PhD in Statistics",
@@ -123,8 +164,8 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         new
                         {
                             Id = 4,
-                            ApplicationDate = new DateTime(2025, 12, 13, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9680),
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9690),
+                            ApplicationDate = new DateTime(2026, 2, 9, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8443),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8444),
                             Email = "lisa.white@email.com",
                             FirstName = "Lisa",
                             LastName = "White",
@@ -136,11 +177,11 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         new
                         {
                             Id = 5,
-                            ApplicationDate = new DateTime(2025, 11, 1, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9690),
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9690),
+                            ApplicationDate = new DateTime(2025, 12, 29, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8446),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8448),
                             Email = "kevin.harris@email.com",
                             FirstName = "Kevin",
-                            InterviewDate = new DateTime(2025, 11, 26, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9690),
+                            InterviewDate = new DateTime(2026, 1, 23, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8447),
                             InterviewScore = 88,
                             LastName = "Harris",
                             Notes = "10 years experience",
@@ -187,28 +228,28 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 200, DateTimeKind.Utc).AddTicks(1980),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 201, DateTimeKind.Utc).AddTicks(9122),
                             Description = "Information Technology",
                             Name = "IT"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 200, DateTimeKind.Utc).AddTicks(1980),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 201, DateTimeKind.Utc).AddTicks(9126),
                             Description = "Human Resources",
                             Name = "HR"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 200, DateTimeKind.Utc).AddTicks(1980),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 201, DateTimeKind.Utc).AddTicks(9128),
                             Description = "Finance Department",
                             Name = "Finance"
                         },
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 200, DateTimeKind.Utc).AddTicks(1980),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 201, DateTimeKind.Utc).AddTicks(9129),
                             Description = "Sales Department",
                             Name = "Sales"
                         });
@@ -290,7 +331,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         {
                             Id = 1,
                             Address = "123 Main St",
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9570),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8309),
                             DateOfBirth = new DateTime(1985, 3, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DepartmentId = 1,
                             Email = "john.smith@company.com",
@@ -307,7 +348,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         {
                             Id = 2,
                             Address = "456 Oak Ave",
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9570),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8314),
                             DateOfBirth = new DateTime(1990, 7, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DepartmentId = 2,
                             Email = "sarah.johnson@company.com",
@@ -324,7 +365,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         {
                             Id = 3,
                             Address = "789 Pine Rd",
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9580),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8317),
                             DateOfBirth = new DateTime(1988, 11, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DepartmentId = 3,
                             Email = "michael.brown@company.com",
@@ -341,7 +382,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         {
                             Id = 4,
                             Address = "321 Elm St",
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9580),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8321),
                             DateOfBirth = new DateTime(1992, 5, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DepartmentId = 4,
                             Email = "emily.davis@company.com",
@@ -358,7 +399,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         {
                             Id = 5,
                             Address = "654 Maple Dr",
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9580),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8325),
                             DateOfBirth = new DateTime(1987, 9, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DepartmentId = 1,
                             Email = "david.wilson@company.com",
@@ -375,7 +416,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         {
                             Id = 6,
                             Address = "987 Cedar Ln",
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9580),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8327),
                             DateOfBirth = new DateTime(1991, 4, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DepartmentId = 3,
                             Email = "jessica.martinez@company.com",
@@ -392,7 +433,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         {
                             Id = 7,
                             Address = "147 Birch St",
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9590),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8330),
                             DateOfBirth = new DateTime(1989, 12, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DepartmentId = 4,
                             Email = "robert.taylor@company.com",
@@ -409,7 +450,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         {
                             Id = 8,
                             Address = "258 Spruce Ave",
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9620),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8333),
                             DateOfBirth = new DateTime(1993, 8, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DepartmentId = 1,
                             Email = "amanda.anderson@company.com",
@@ -483,7 +524,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         {
                             Id = 1,
                             AssignedDate = new DateTime(2024, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9760),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8612),
                             EmployeeId = 1,
                             Name = "MacBook Pro 16\"",
                             Notes = "M3 Max, 32GB RAM",
@@ -497,7 +538,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         {
                             Id = 2,
                             AssignedDate = new DateTime(2024, 1, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9760),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8616),
                             EmployeeId = 3,
                             Name = "Dell XPS 15",
                             Notes = "i7, 16GB RAM",
@@ -511,7 +552,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         {
                             Id = 3,
                             AssignedDate = new DateTime(2024, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9770),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8634),
                             EmployeeId = 2,
                             Name = "iPhone 15 Pro",
                             PurchaseDate = new DateTime(2024, 1, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -523,7 +564,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9770),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8636),
                             Name = "LG UltraWide Monitor",
                             Notes = "34 inch, 5K resolution",
                             PurchaseDate = new DateTime(2024, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -536,7 +577,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         {
                             Id = 5,
                             AssignedDate = new DateTime(2024, 1, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9770),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8639),
                             EmployeeId = 5,
                             Name = "Lenovo ThinkPad",
                             PurchaseDate = new DateTime(2024, 1, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -548,7 +589,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         new
                         {
                             Id = 6,
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9770),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8642),
                             Name = "iPad Air",
                             PurchaseDate = new DateTime(2024, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PurchasePrice = 599m,
@@ -560,7 +601,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         {
                             Id = 7,
                             AssignedDate = new DateTime(2024, 1, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9770),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8732),
                             EmployeeId = 8,
                             Name = "Dell Monitor 27\"",
                             PurchaseDate = new DateTime(2024, 1, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -572,7 +613,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         new
                         {
                             Id = 8,
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9780),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8734),
                             Name = "HP Printer",
                             Notes = "Color LaserJet",
                             PurchaseDate = new DateTime(2024, 2, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -633,7 +674,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                             Amount = 95000m,
                             Benefits = "Health, Dental, 401k",
                             Bonus = 5000m,
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9720),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8522),
                             Currency = "USD",
                             EffectiveDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 1,
@@ -645,7 +686,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                             Amount = 75000m,
                             Benefits = "Health, Dental, Vision",
                             Bonus = 3000m,
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9720),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8525),
                             Currency = "USD",
                             EffectiveDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 2,
@@ -657,7 +698,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                             Amount = 82000m,
                             Benefits = "Health, 401k",
                             Bonus = 4000m,
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9730),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8528),
                             Currency = "USD",
                             EffectiveDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 3,
@@ -669,7 +710,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                             Amount = 65000m,
                             Benefits = "Health, Dental",
                             Bonus = 2000m,
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9730),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8535),
                             Currency = "USD",
                             EffectiveDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 4,
@@ -681,7 +722,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                             Amount = 98000m,
                             Benefits = "Health, Dental, Vision, 401k",
                             Bonus = 6000m,
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9730),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8538),
                             Currency = "USD",
                             EffectiveDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 5,
@@ -693,7 +734,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                             Amount = 70000m,
                             Benefits = "Health, Dental",
                             Bonus = 3500m,
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9730),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8540),
                             Currency = "USD",
                             EffectiveDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 6,
@@ -705,7 +746,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                             Amount = 88000m,
                             Benefits = "Health, Dental, Vision, 401k",
                             Bonus = 5500m,
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9730),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8542),
                             Currency = "USD",
                             EffectiveDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 7,
@@ -717,7 +758,7 @@ namespace HRManagementSystem.Infrastructure.Migrations
                             Amount = 62000m,
                             Benefits = "Health",
                             Bonus = 1500m,
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9730),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(8545),
                             Currency = "USD",
                             EffectiveDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 8,
@@ -768,18 +809,18 @@ namespace HRManagementSystem.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 309, DateTimeKind.Utc).AddTicks(2750),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 367, DateTimeKind.Utc).AddTicks(7961),
                             Email = "admin@hrms.com",
-                            PasswordHash = "$2a$11$9MY3lLRkweNhoQISex6oVuemOSXbOM.nBtA6C0ks/oZ/8J8Io0G7e",
+                            PasswordHash = "$2a$11$n8tVdUd8LAubJ.DEs84bv.W3x6Hn50ud1RPPMwM877VxgAgOtmjly",
                             Role = 1,
                             Username = "admin"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 12, 16, 18, 36, 54, 419, DateTimeKind.Utc).AddTicks(9270),
+                            CreatedAt = new DateTime(2026, 2, 12, 13, 55, 58, 529, DateTimeKind.Utc).AddTicks(7542),
                             Email = "user@hrms.com",
-                            PasswordHash = "$2a$11$rZqvOH5Y/utvS2YTRDgmGOB1yVZ2viaLXRlCVVBX0Fnr4MjHxVdRi",
+                            PasswordHash = "$2a$11$KGZdr6Qz8IHfbiD3qxzWqOA9i4mP8WuuIRZfbkZt7LIkQBh5BVI/2",
                             Role = 0,
                             Username = "user"
                         });

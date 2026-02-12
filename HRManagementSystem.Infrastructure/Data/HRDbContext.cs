@@ -15,6 +15,7 @@ public class HRDbContext : DbContext
     public DbSet<Salary> Salaries { get; set; }
     public DbSet<Equipment> Equipments { get; set; }
     public DbSet<User> Users { get; set; }
+    public DbSet<AuditLog> AuditLogs { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -30,7 +31,7 @@ public class HRDbContext : DbContext
             entity.HasIndex(e => e.Email).IsUnique();
             entity.Property(e => e.Phone).HasMaxLength(20);
             entity.Property(e => e.Position).IsRequired().HasMaxLength(100);
-            
+
             entity.HasOne(e => e.Department)
                 .WithMany(d => d.Employees)
                 .HasForeignKey(e => e.DepartmentId)
@@ -43,7 +44,7 @@ public class HRDbContext : DbContext
             entity.HasKey(d => d.Id);
             entity.Property(d => d.Name).IsRequired().HasMaxLength(100);
             entity.HasIndex(d => d.Name).IsUnique();
-            
+
             entity.HasOne(d => d.Manager)
                 .WithMany()
                 .HasForeignKey(d => d.ManagerId)
@@ -68,7 +69,7 @@ public class HRDbContext : DbContext
             entity.Property(s => s.Amount).HasPrecision(18, 2);
             entity.Property(s => s.Bonus).HasPrecision(18, 2);
             entity.Property(s => s.Currency).HasMaxLength(10);
-            
+
             entity.HasOne(s => s.Employee)
                 .WithMany(e => e.Salaries)
                 .HasForeignKey(s => s.EmployeeId)
@@ -83,11 +84,22 @@ public class HRDbContext : DbContext
             entity.Property(e => e.Type).IsRequired().HasMaxLength(50);
             entity.Property(e => e.SerialNumber).HasMaxLength(100);
             entity.Property(e => e.PurchasePrice).HasPrecision(18, 2);
-            
+
             entity.HasOne(e => e.Employee)
                 .WithMany(emp => emp.Equipments)
                 .HasForeignKey(e => e.EmployeeId)
                 .OnDelete(DeleteBehavior.SetNull);
+        });
+
+        // AuditLog configuration
+        modelBuilder.Entity<AuditLog>(entity =>
+        {
+            entity.HasKey(a => a.Id);
+            entity.Property(a => a.EntityType).IsRequired().HasMaxLength(100);
+            entity.Property(a => a.Action).IsRequired().HasMaxLength(50);
+            entity.Property(a => a.PerformedBy).HasMaxLength(100);
+            entity.HasIndex(a => a.Timestamp);
+            entity.HasIndex(a => new { a.EntityType, a.EntityId });
         });
 
         // User configuration
@@ -111,19 +123,19 @@ public class HRDbContext : DbContext
 
         // Seed users (password for both: "password123")
         modelBuilder.Entity<User>().HasData(
-            new User 
-            { 
-                Id = 1, 
-                Username = "admin", 
+            new User
+            {
+                Id = 1,
+                Username = "admin",
                 Email = "admin@hrms.com",
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword("password123"),
                 Role = UserRole.Admin,
                 CreatedAt = DateTime.UtcNow
             },
-            new User 
-            { 
-                Id = 2, 
-                Username = "user", 
+            new User
+            {
+                Id = 2,
+                Username = "user",
                 Email = "user@hrms.com",
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword("password123"),
                 Role = UserRole.User,

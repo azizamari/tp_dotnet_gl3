@@ -1,14 +1,23 @@
 import { useEffect, useState } from 'react';
-import { Plus, Edit, Trash2, X } from 'lucide-react';
+import { Plus, Edit, Trash2, X, Search } from 'lucide-react';
 import { Equipment as EquipmentType, EquipmentStatus } from '../types';
 import { equipmentService, employeeService } from '../services/api';
+import Pagination from '../components/Pagination';
+import { useAuth } from '../contexts/AuthContext';
 
 function Equipment() {
+  const { isAdmin } = useAuth();
   const [equipment, setEquipment] = useState<EquipmentType[]>([]);
   const [employees, setEmployees] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [editingEquipment, setEditingEquipment] = useState<EquipmentType | null>(null);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+  const [totalCount, setTotalCount] = useState(0);
+  const [totalPages, setTotalPages] = useState(0);
+  const [search, setSearch] = useState('');
+  const [filterStatus, setFilterStatus] = useState<number | undefined>();
   const [formData, setFormData] = useState({
     name: '',
     type: '',
@@ -21,22 +30,31 @@ function Equipment() {
   });
 
   useEffect(() => {
-    loadEquipment();
+    employeeService.getAll({ pageSize: 1000 }).then(res => setEmployees(res.data.items));
   }, []);
+
+  useEffect(() => {
+    loadEquipment();
+  }, [page, pageSize, filterStatus]);
 
   const loadEquipment = async () => {
     try {
-      const [eqRes, empRes] = await Promise.all([
-        equipmentService.getAll(),
-        employeeService.getAll(),
-      ]);
-      setEquipment(eqRes.data);
-      setEmployees(empRes.data);
+      setLoading(true);
+      const res = await equipmentService.getAll({ page, pageSize, search: search || undefined, status: filterStatus });
+      setEquipment(res.data.items);
+      setTotalCount(res.data.totalCount);
+      setTotalPages(res.data.totalPages);
     } catch (error) {
       console.error('Error loading equipment:', error);
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    setPage(1);
+    loadEquipment();
   };
 
   const openModal = (item?: EquipmentType) => {
@@ -121,10 +139,32 @@ function Equipment() {
     <div>
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-3xl font-bold text-gray-900">Equipment Management</h2>
-        <button onClick={() => openModal()} className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 flex items-center gap-2">
-          <Plus className="w-4 h-4" />
-          Add Equipment
-        </button>
+        {isAdmin && (
+          <button onClick={() => openModal()} className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 flex items-center gap-2">
+            <Plus className="w-4 h-4" />
+            Add Equipment
+          </button>
+        )}
+      </div>
+
+      {/* Search & Filters */}
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 mb-4">
+        <div className="flex flex-wrap gap-3 items-end">
+          <form onSubmit={handleSearch} className="flex-1 min-w-[200px]">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by name, type, serial..." className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+            </div>
+          </form>
+          <select value={filterStatus ?? ''} onChange={(e) => { setFilterStatus(e.target.value !== '' ? parseInt(e.target.value) : undefined); setPage(1); }} className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+            <option value="">All Statuses</option>
+            <option value={EquipmentStatus.Available}>Available</option>
+            <option value={EquipmentStatus.Assigned}>Assigned</option>
+            <option value={EquipmentStatus.UnderMaintenance}>Under Maintenance</option>
+            <option value={EquipmentStatus.Retired}>Retired</option>
+          </select>
+          <button onClick={handleSearch} className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Search</button>
+        </div>
       </div>
 
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
@@ -136,7 +176,7 @@ function Equipment() {
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Serial Number</th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Assigned To</th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+              {isAdmin && <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>}
             </tr>
           </thead>
           <tbody className="bg-white divide-y divide-gray-200">
@@ -147,18 +187,23 @@ function Equipment() {
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{item.serialNumber || '-'}</td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{item.employeeName || 'Unassigned'}</td>
                 <td className="px-6 py-4 whitespace-nowrap">{getStatusBadge(item.status)}</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm">
-                  <button onClick={() => openModal(item)} className="text-indigo-600 hover:text-indigo-900 mr-3">
-                    <Edit className="w-4 h-4" />
-                  </button>
-                  <button onClick={() => handleDelete(item.id)} className="text-red-600 hover:text-red-900">
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </td>
+                {isAdmin && (
+                  <td className="px-6 py-4 whitespace-nowrap text-sm">
+                    <button onClick={() => openModal(item)} className="text-indigo-600 hover:text-indigo-900 mr-3">
+                      <Edit className="w-4 h-4" />
+                    </button>
+                    <button onClick={() => handleDelete(item.id)} className="text-red-600 hover:text-red-900">
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>
         </table>
+        {totalPages > 1 && (
+          <Pagination page={page} totalPages={totalPages} totalCount={totalCount} pageSize={pageSize} onPageChange={setPage} onPageSizeChange={(s) => { setPageSize(s); setPage(1); }} />
+        )}
       </div>
 
       {/* Modal */}

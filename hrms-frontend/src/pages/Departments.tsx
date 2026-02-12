@@ -23,10 +23,10 @@ function Departments() {
     try {
       const [deptRes, empRes] = await Promise.all([
         departmentService.getAll(),
-        employeeService.getAll(),
+        employeeService.getAll({ pageSize: 1000 }),
       ]);
       setDepartments(deptRes.data);
-      setEmployees(empRes.data);
+      setEmployees(empRes.data.items);
     } catch (error) {
       console.error('Error loading departments:', error);
     } finally {
